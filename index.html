@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HANDLINE // PROMPTS // COMMUNITY</title>
+<style>
+  :root {
+    --bg: #050707;
+    --panel: #0b0f0f;
+    --panel2: #111717;
+    --border: #263333;
+    --accent: #00dc82;
+    --accent-dim: #007a4d;
+    --text: #dbe8e8;
+    --dim: #7d9090;
+    --red: #e63737;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: Consolas, "Courier New", monospace;
+    line-height: 1.55;
+    background-image:
+      linear-gradient(rgba(0,220,130,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,220,130,0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+    overflow-x: hidden;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--red); }
+
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .snowflake {
+    position: fixed; top: -10px; color: #d9fff0; font-size: 14px;
+    opacity: 0.7; pointer-events: none;
+    animation: fall linear infinite;
+    text-shadow: 0 0 6px rgba(0,255,160,0.35);
+  }
+  @keyframes fall {
+    0% { transform: translateY(-10px) translateX(0) rotate(0deg); }
+    100% { transform: translateY(110vh) translateX(40px) rotate(360deg); }
+  }
+
+  header, main, footer { position: relative; z-index: 2; }
+  header {
+    border-bottom: 1px solid var(--border);
+    background: rgba(5,7,7,0.96);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 20px; padding: 14px 28px; flex-wrap: wrap;
+  }
+  .brand-row { display: flex; align-items: baseline; gap: 14px; }
+  .logo { font-size: 26px; font-weight: 700; letter-spacing: 4px; color: var(--text); }
+  .logo span { color: var(--accent); }
+  .visitors {
+    font-size: 11px; color: var(--accent);
+    border: 1px solid var(--accent-dim);
+    padding: 2px 8px; letter-spacing: 1px; background: #06120c;
+  }
+  .status { color: var(--accent-dim); font-size: 12px; letter-spacing: 1px; }
+  .user-info { text-align: right; font-size: 12px; line-height: 1.6; }
+  .user-nick { color: var(--text); font-weight: 700; }
+  .user-status { color: var(--accent); }
+
+  nav { display: flex; gap: 4px; padding: 0 28px 12px; flex-wrap: wrap; }
+  nav a {
+    border: 1px solid var(--border); padding: 8px 14px; font-size: 12px;
+    color: var(--text); background: var(--panel); letter-spacing: 1px;
+  }
+  nav a:hover, nav a.active { border-color: var(--accent); color: var(--accent); }
+  nav a.hidden { display: none; }
+
+  main { max-width: 1280px; margin: 0 auto; padding: 28px 24px 80px; }
+  .tab-section { display: none; }
+  .tab-section.active { display: block; }
+  section {
+    margin-bottom: 28px; border: 1px solid var(--border);
+    background: var(--panel); padding: 22px;
+  }
+  h1, h2 { color: var(--accent); letter-spacing: 2px; margin-bottom: 14px; }
+  h1 { font-size: 28px; } h2 { font-size: 20px; }
+
+  .hero { border-left: 4px solid var(--accent); padding: 26px; background: var(--panel2); }
+  .hero p { color: var(--dim); margin-bottom: 10px; }
+  .ny {
+    margin-top: 18px; border: 1px solid var(--accent-dim);
+    background: #06120c; padding: 18px;
+  }
+  .ny h3 { color: var(--accent); margin-bottom: 8px; }
+  .ny p { color: var(--text); font-size: 13px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .card { border: 1px solid var(--border); background: var(--panel2); padding: 16px; }
+  .card .tag { color: var(--accent); font-size: 11px; letter-spacing: 1px; margin-bottom: 8px; display: block; }
+  .card h3 { font-size: 16px; margin-bottom: 8px; color: var(--text); }
+  .card p { color: var(--dim); font-size: 13px; }
+  .price { color: var(--accent); font-weight: 700; margin-top: 10px; font-size: 14px; letter-spacing: 1px; }
+
+  .code {
+    border: 1px solid var(--border); background: #000;
+    padding: 14px; margin-top: 12px; color: var(--accent);
+    font-size: 13px; overflow-x: auto;
+  }
+  .big-link {
+    display: inline-block; margin-top: 12px;
+    border: 1px solid var(--accent); padding: 10px 16px;
+    font-weight: 700; color: var(--accent); letter-spacing: 1px;
+  }
+  .big-link:hover { background: var(--accent); color: var(--bg); }
+
+  footer {
+    border-top: 1px solid var(--border); text-align: center;
+    padding: 20px; color: var(--dim); font-size: 12px; letter-spacing: 1px;
+  }
+  .ascii { color: var(--accent-dim); font-size: 11px; white-space: pre; overflow-x: auto; margin-bottom: 16px; }
+
+  input, button, textarea, select {
+    font-family: inherit; background: #000; color: var(--text);
+    border: 1px solid var(--border); padding: 8px 10px; font-size: 12px;
+  }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.danger:hover { border-color: var(--red); color: var(--red); }
+
+  .forum-status {
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 2px;
+  }
+  .status-user { color: var(--accent); }
+  .status-handline { color: var(--accent); }
+  .status-marketer { color: var(--red); }
+  .status-owner { color: var(--red); }
+  .status-banned { color: var(--red); }
+
+  .forum-msg {
+    border: 1px solid var(--border); background: var(--panel2);
+    padding: 16px; margin-bottom: 14px; position: relative;
+  }
+  .forum-msg::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--border);
+  }
+  .forum-msg.role-user::before { background: #2c7a5b; }
+  .forum-msg.role-handline::before { background: var(--accent); }
+  .forum-msg.role-marketer::before { background: var(--red); }
+  .forum-msg.role-owner::before { background: #ff2d2d; }
+
+  .forum-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 10px; flex-wrap: wrap;
+  }
+  .forum-nick { font-weight: 700; color: var(--text); }
+  .forum-meta { color: var(--dim); font-size: 10px; }
+  .forum-text {
+    margin-top: 10px; color: var(--dim); font-size: 13px;
+    white-space: pre-wrap; border-left: 2px solid var(--border);
+    padding-left: 10px;
+  }
+
+  .forum-box {
+    border: 1px solid var(--border); background: #020404;
+    padding: 16px; margin-top: 18px;
+  }
+  #forumList {
+    max-height: 700px; overflow-y: auto; margin-top: 18px;
+    border: 1px solid var(--border); background: #020404; padding: 18px;
+  }
+  .reply-list {
+    margin-top: 14px; padding-left: 22px;
+    border-left: 2px solid var(--accent-dim);
+  }
+  .reply-item {
+    margin-top: 12px; padding: 10px 12px;
+    background: #0c1614; border: 1px solid #1c2b27;
+    font-size: 12px; color: var(--dim); position: relative;
+  }
+  .reply-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .reply-item b { color: var(--text); }
+  .reply-text { margin-top: 6px; white-space: pre-wrap; }
+
+  .reply-box {
+    margin-top: 12px; border-top: 1px solid var(--border);
+    padding-top: 12px; display: none;
+  }
+  .reply-box.open { display: block; }
+  .reply-box textarea { width: 100%; margin-top: 6px; }
+  .msg-actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .owner-box {
+    border: 1px solid var(--red); background: #120808; padding: 18px;
+    margin-top: 16px;
+  }
+  .owner-box h3 { color: var(--red); margin-bottom: 12px; }
+  .panel-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<div id="snow"></div>
+
+<header>
+  <div class="topbar">
+    <div>
+      <div class="brand-row">
+        <div class="logo">HAND<span>LINE</span></div>
+        <div class="visitors" id="visitorCount">👁 0 посетителей</div>
+      </div>
+      <div class="status">// PROMPTS // APPS // COMMUNITY</div>
+    </div>
+    <div class="user-info">
+      <div class="user-nick" id="headerNick">Гость</div>
+      <div class="user-status" id="headerStatus">STATUS: USER</div>
+    </div>
+  </div>
+  <nav id="nav">
+    <a href="#home" class="active" data-tab="home">HOME</a>
+    <a href="#market" data-tab="market">MARKET</a>
+    <a href="#apps" data-tab="apps">HANDLINE ПРИЛОЖЕНИЯ</a>
+    <a href="#forum" data-tab="forum">ФОРУМ</a>
+    <a href="#profiles" data-tab="profiles">ПРОФИЛИ</a>
+    <a href="#buy" data-tab="buy">КАК КУПИТЬ</a>
+    <a href="#community" data-tab="community">СООБЩЕСТВО</a>
+    <a href="#contacts" data-tab="contacts">КОНТАКТЫ</a>
+    <a href="#about" data-tab="about">ПОДРОБНО</a>
+    <a href="#owner" data-tab="owner" id="ownerTab" class="hidden">OWNER PANEL</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <div id="tab-home" class="tab-section active">
+    <section class="hero">
+      <div class="ascii">
++--------------------------------------------------+
+|  H A N D L I N E   //   P R O M P T S            |
+|  AI PROMPTS // APPS // COMMUNITY                 |
++--------------------------------------------------+
+      </div>
+      <h1>WELCOME TO HANDLINE</h1>
+      <p>Портал готовых промтов для нейросетей и AI-агентов.</p>
+      <p>DeepSeek, Qwen, Grok, Gemini, Claude Code — всё в одном месте.</p>
+
+      <div class="ny">
+        <h3>🎄 С НАСТУПАЮЩИМ НОВЫМ ГОДОМ! 🎄</h3>
+        <p>Желаю тебе счастья, здоровья, удачи и больших успехов в новом году!</p>
+        <p>Пусть все цели сбываются, а нейросети помогают в каждом проекте. ❄️</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- MARKET -->
+  <div id="tab-market" class="tab-section">
+    <section>
+      <h2>MARKET // ГОТОВЫЕ ПРОМТЫ</h2>
+      <div class="grid">
+        <div class="card"><span class="tag">NEW // POWER</span><h3>▸ DeepSeek Harness — NEW 💪</h3><p>Усиленный промт для сложных задач и длинных цепочек рассуждений.</p><div class="price">500 r.u.</div></div>
+        <div class="card"><span class="tag">NEW // UPDATED</span><h3>▸ Qwen 3.7 → Qwen 3.8 — NEW ✅</h3><p>Обновлённый промт под Qwen 3.8: улучшенная логика и формат ответа.</p><div class="price">500 r.u.</div></div>
+        <div class="card"><span class="tag">FAST</span><h3>▸ Grok 🌀</h3><p>Промт для Grok: быстрые ответы, анализ, креативные задачи.</p><div class="price">500 r.u.</div></div>
+        <div class="card"><span class="tag">WEB</span><h3>▸ Gemini 🌐</h3><p>Промт для Gemini: работа с текстом, таблицами и поиском.</p><div class="price">400 r.u.</div></div>
+        <div class="card"><span class="tag">NEW // AGENTS</span><h3>▸ Gemini neon 4.1 — NEW AGENTS 🤖</h3><p>Промт для агентных сценариев Gemini: планирование, инструменты, шаги.</p><div class="price">500 r.u.</div></div>
+        <div class="card"><span class="tag">CODE</span><h3>▸ Claude Code 4.6 ⚡️</h3><p>Промт для Claude Code: генерация кода, рефакторинг, объяснения.</p><div class="price">400 r.u.</div></div>
+        <div class="card"><span class="tag">CODE // PRO</span><h3>▸ Claude Code 5.2 🚀</h3><p>Промт для Claude Code 5.2: сложные проекты, архитектура, тесты.</p><div class="price">400 r.u.</div></div>
+        <div class="card"><span class="tag">CODE // MAX</span><h3>▸ Claude Code 5.6 💎</h3><p>Промт для Claude Code 5.6: максимальная точность и глубина кода.</p><div class="price">400 r.u.</div></div>
+        <div class="card"><span class="tag">LITE</span><h3>▸ DeepSeek Free</h3><p>Базовый промт для DeepSeek.</p><div class="price">400 r.u.</div></div>
+        <div class="card"><span class="tag">NEW // FLASH</span><h3>▸ DeepSeek-V4.1-Flash</h3><p>Быстрый промт для DeepSeek V4.1 Flash.</p><div class="price">500 r.u.</div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- APPS -->
+  <div id="tab-apps" class="tab-section">
+    <section>
+      <h2>HANDLINE ПРИЛОЖЕНИЯ</h2>
+      <p>Отдельное приложение для сбора данных — <strong style="color:var(--accent);">ГОТОВО ДЛЯ ПОКУПКИ</strong>.</p>
+      <div class="grid" style="margin-top:14px;">
+        <div class="card">
+          <span class="tag">APP // DATA COLLECTOR</span>
+          <h3>▸ HandLine Data Collector</h3>
+          <p>Приложение для сбора данных и аналитики. Доступно для покупки.</p>
+          <div class="price">Для покупки: @powrotz</div>
+        </div>
+      </div>
+      <a class="big-link" href="https://t.me/powrotz" target="_blank">[ TG ] КУПИТЬ — @powrotz</a>
+    </section>
+  </div>
+
+  <!-- FORUM -->
+  <div id="tab-forum" class="tab-section">
+    <section>
+      <h2>ФОРУМ</h2>
+      <p>Общайся. Ник берётся из профиля (вкладка ПРОФИЛИ).</p>
+
+      <div class="forum-box">
+        <label>Сообщение:</label><br>
+        <textarea id="msgInput" rows="4" style="width:100%;" placeholder="Напиши сообщение..."></textarea><br>
+        <button onclick="postMessage()" style="margin-top:8px;">Отправить</button>
+      </div>
+
+      <div id="forumList"></div>
+    </section>
+  </div>
+
+  <!-- PROFILES -->
+  <div id="tab-profiles" class="tab-section">
+    <section>
+      <h2>ПРОФИЛИ</h2>
+      <p>Создай профиль и смотри информацию о пользователях.</p>
+
+      <div class="forum-box">
+        <h3 style="color:var(--accent);margin-bottom:10px;">СОЗДАТЬ ПРОФИЛЬ</h3>
+        <input id="profileNick" placeholder="Никнейм" maxlength="24">
+        <button onclick="createProfile()" style="margin-left:8px;">Создать</button>
+      </div>
+
+      <div class="forum-box">
+        <h3 style="color:var(--accent);margin-bottom:10px;">НАЙТИ ПРОФИЛЬ</h3>
+        <input id="profileSearch" placeholder="Введи никнейм для поиска" maxlength="24">
+        <button onclick="searchProfile()" style="margin-left:8px;">Найти</button>
+        <div id="profileResult" style="margin-top:14px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BUY -->
+  <div id="tab-buy" class="tab-section">
+    <section>
+      <h2>КАК КУПИТЬ</h2>
+      <p>1. Выбери нужный промт в разделе MARKET.</p>
+      <p>2. Перейди в Telegram-канал для оплаты и получения.</p>
+      <p>3. После оплаты промт и обновления приходят в канал.</p>
+      <div class="code">payment_channel = https://t.me/HandLineAI</div>
+      <a class="big-link" href="https://t.me/HandLineAI" target="_blank">[ TG ] ОПЛАТА И ВЫДАЧА — t.me/HandLineAI</a>
+    </section>
+  </div>
+
+  <!-- COMMUNITY -->
+  <div id="tab-community" class="tab-section">
+    <section>
+      <h2>COMMUNITY // СООБЩЕСТВО</h2>
+      <p>Новости, обновления промтов и помощь — в Telegram и на YouTube.</p>
+      <div class="code">tg_channel = https://t.me/HandLineAI</div>
+      <a class="big-link" href="https://t.me/HandLineAI" target="_blank">[ TG ] t.me/HandLineAI</a>
+      <div class="code" style="margin-top:16px;">youtube = https://www.youtube.com/@HADAR1AI/videos</div>
+      <a class="big-link" href="https://www.youtube.com/@HADAR1AI/videos" target="_blank">[ YT ] HADAR1AI</a>
+    </section>
+  </div>
+
+  <!-- CONTACTS -->
+  <div id="tab-contacts" class="tab-section">
+    <section>
+      <h2>CONTACT OWNER</h2>
+      <p>Связь с владельцем по вопросам покупки, обновлений и сотрудничества.</p>
+      <div class="code">facebook = https://www.facebook.com/groups/1052251301510781/user/100027372040662</div>
+      <a class="big-link" href="https://www.facebook.com/groups/1052251301510781/user/100027372040662" target="_blank">[ FB ] FACEBOOK PROFILE</a>
+      <div class="code" style="margin-top:16px;">telegram = https://t.me/hadar177</div>
+      <a class="big-link" href="https://t.me/hadar177" target="_blank">[ TG ] t.me/hadar177</a>
+    </section>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="tab-about" class="tab-section">
+    <section>
+      <h2>ПОДРОБНО</h2>
+      <p>HANDLINE — это портал для продажи и выдачи готовых промтов.</p>
+      <p>Для чего создан сайт:</p>
+      <div class="code">
+        • Собрать в одном месте лучшие промты для DeepSeek, Qwen, Grok, Gemini и Claude Code.
+        • Дать быстрый доступ к обновлённым версиям промтов.
+        • Объединить сообщество в Telegram и на YouTube.
+        • Упростить покупку: оплата и выдача через Telegram-канал.
+        • Отдельное приложение для сбора данных — готово для покупки.
+      </div>
+      <p style="margin-top:14px;">Важно: сайт не является антивирусом и не выполняет защиту ПК. Это витрина промтов и сообщества HANDLINE.</p>
+    </section>
+  </div>
+
+  <!-- OWNER PANEL -->
+  <div id="tab-owner" class="tab-section">
+    <section>
+      <h2>OWNER PANEL</h2>
+      <p style="color:var(--dim);">Доступно только для ролей MARKETER и OWNER.</p>
+
+      <div class="owner-box">
+        <h3>ВЫДАЧА РОЛЕЙ</h3>
+        <div class="panel-row">
+          <input id="roleNick" placeholder="Никнейм пользователя" maxlength="24">
+          <select id="roleSelect">
+            <option value="user">USER</option>
+            <option value="handline">HANDLINE</option>
+            <option value="marketer">MARKETER</option>
+            <option value="owner">OWNER</option>
+          </select>
+          <button onclick="assignRole()">Выдать роль</button>
+        </div>
+      </div>
+
+      <div class="owner-box">
+        <h3>БАН ПО НИКНЕЙМУ</h3>
+        <div class="panel-row">
+          <input id="banNick" placeholder="Никнейм для бана" maxlength="24">
+          <select id="banDuration">
+            <option value="60000">1 минута</option>
+            <option value="86400000">1 день</option>
+            <option value="2592000000">30 дней</option>
+            <option value="forever">Навсегда</option>
+          </select>
+          <button onclick="banUser()">Забанить</button>
+          <button onclick="unbanUser()">Разбанить</button>
+        </div>
+      </div>
+
+      <div class="owner-box">
+        <h3>ПОИСК ПОЛЬЗОВАТЕЛЯ</h3>
+        <div class="panel-row">
+          <input id="ownerSearch" placeholder="Никнейм" maxlength="24">
+          <button onclick="ownerSearchUser()">Найти</button>
+        </div>
+        <div id="ownerSearchResult" style="margin-top:12px;"></div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  HANDLINE // PROMPTS // COMMUNITY // 2026
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://hxoqruvzuiiqgmvhteeg.supabase.co";
+  const SUPABASE_KEY = "sb_publishable__yjJT8-Q-ZAL4flGeQ3F7g_vl5ar6KF";
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const OWNER_NICK = "hadar1";
+
+  const statusLabels = {
+    user: "HANDLINE ПОЛЬЗОВАТЕЛЬ",
+    handline: "HANDLINE",
+    marketer: "HANDLINE МАРКЕТОЛОГ",
+    owner: "HANDLINE ВЛАДЕЛЕЦ"
+  };
+  const statusClasses = {
+    user: "status-user",
+    handline: "status-handline",
+    marketer: "status-marketer",
+    owner: "status-owner"
+  };
+
+  const openReplies = new Set();
+  const replyDrafts = {};
+  let lastForumSnapshot = "";
+
+  function norm(n) { return (n || "").trim().toLowerCase(); }
+  function getNick() { return (localStorage.getItem("handline_nick") || "").trim(); }
+  function setNick(n) { localStorage.setItem("handline_nick", n); }
+
+  // ---------- РОЛИ ----------
+  async function getRole(nick) {
+    const n = norm(nick);
+    if (!n) return "user";
+    const { data } = await supabase.from("roles").select("nick, role");
+    if (!data) return "user";
+    const found = data.find(r => norm(r.nick) === n);
+    return found ? found.role : "user";
+  }
+
+  async function setRole(nick, role) {
+    await supabase.from("roles").upsert({ nick, role }, { onConflict: "nick" });
+  }
+
+  // ---------- БАНЫ (локально) ----------
+  function getBans() { return JSON.parse(localStorage.getItem("handline_bans") || "{}"); }
+  function getBanInfo(nick) {
+    const bans = getBans();
+    const n = norm(nick);
+    let key = null;
+    if (bans[nick]) key = nick;
+    else for (const k in bans) if (norm(k) === n) { key = k; break; }
+    if (!key) return null;
+    const b = bans[key];
+    if (b.until !== "forever" && Date.now() > b.until) {
+      delete bans[key];
+      localStorage.setItem("handline_bans", JSON.stringify(bans));
+      return null;
+    }
+    return b;
+  }
+  function isBanned(nick) { return !!getBanInfo(nick); }
+
+  async function canModerate(nick) {
+    const r = await getRole(nick);
+    return r === "owner" || r === "marketer";
+  }
+  async function canAssignRoles(nick) {
+    const r = await getRole(nick);
+    return r === "owner" || r === "marketer";
+  }
+
+  // ---------- ПРОФИЛИ ----------
+  async function saveNickInternal(nick) {
+    nick = nick.trim();
+    setNick(nick);
+    const { data: prof } = await supabase.from("profiles").select("nick").eq("nick", nick);
+    if (!prof || !prof.length) await supabase.from("profiles").insert({ nick });
+    const { data: r } = await supabase.from("roles").select("nick, role").eq("nick", nick);
+    if (!r || !r.length) {
+      const defRole = norm(nick) === norm(OWNER_NICK) ? "owner" : "user";
+      await supabase.from("roles").insert({ nick, role: defRole });
+    }
+  }
+
+  async function refreshUI(forceForum = false) {
+    const nick = getNick();
+    const role = await getRole(nick);
+    const ban = getBanInfo(nick);
+
+    document.getElementById("headerNick").textContent = nick || "Гость";
+    if (ban) {
+      let banText = "STATUS: В БАНЕ";
+      if (ban.until !== "forever") banText += " до " + new Date(ban.until).toLocaleString();
+      else banText += " НАВСЕГДА";
+      document.getElementById("headerStatus").textContent = banText;
+      document.getElementById("headerStatus").style.color = "#e63737";
+    } else {
+      document.getElementById("headerStatus").textContent = "STATUS: " + role.toUpperCase();
+      document.getElementById("headerStatus").style.color = "";
+    }
+
+    const tab = document.getElementById("ownerTab");
+    if (role === "owner" || role === "marketer") tab.classList.remove("hidden");
+    else tab.classList.add("hidden");
+
+    await renderForum(forceForum);
+  }
+
+  // ---------- ФОРУМ ----------
+  async function postMessage() {
+    const nick = getNick();
+    const text = document.getElementById("msgInput").value.trim();
+    if (!nick) return alert("Сначала создай профиль (вкладка ПРОФИЛИ)");
+    if (isBanned(nick)) return alert("Ты в бане и не можешь писать");
+    if (!text) return alert("Введи сообщение");
+
+    await supabase.from("messages").insert({
+      nick,
+      text,
+      time: new Date().toLocaleString()
+    });
+
+    document.getElementById("msgInput").value = "";
+    await renderForum(true);
+  }
+
+  async function renderForum(force = false) {
+    const list = document.getElementById("forumList");
+    const myNick = getNick();
+    const canMod = await canModerate(myNick);
+
+    const { data: msgs } = await supabase
+      .from("messages")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    const { data: replies } = await supabase
+      .from("replies")
+      .select("*")
+      .order("created_at", { ascending: true });
+
+    const snap = JSON.stringify({ msgs, replies });
+    if (!force && snap === lastForumSnapshot) return;
+    lastForumSnapshot = snap;
+
+    if (!msgs || !msgs.length) {
+      list.innerHTML = '<div style="color:#7d9090;font-size:12px;">Сообщений пока нет.</div>';
+      return;
+    }
+
+    list.innerHTML = msgs.map(m => {
+      const role = "user";
+      const repliesForMsg = (replies || []).filter(r => r.message_id === m.id);
+
+      const repliesHtml = repliesForMsg.map(r => {
+        const delReply = canMod
+          ? `<button class="danger" onclick="deleteReply(${r.id})">Удалить</button>` : "";
+        return `
+          <div class="reply-item">
+            <div class="reply-head">
+              <div><b>${escapeHtml(r.nick)}</b> <span class="forum-meta">${r.time}</span></div>
+              <div>${delReply}</div>
+            </div>
+            <div class="reply-text">${escapeHtml(r.text)}</div>
+          </div>`;
+      }).join("");
+
+      const deleteBtn = canMod
+        ? `<button class="danger" onclick="deleteMessage(${m.id})">Удалить</button>` : "";
+
+      const isOpen = openReplies.has(m.id) ? "open" : "";
+      const draft = replyDrafts[m.id] || "";
+
+      return `
+        <div class="forum-msg role-${role}">
+          <div class="forum-head">
+            <div>
+              <div class="forum-status status-user">HANDLINE ПОЛЬЗОВАТЕЛЬ</div>
+              <div class="forum-nick">${escapeHtml(m.nick)} <span class="forum-meta">${m.time}</span></div>
+            </div>
+            <div>${deleteBtn}</div>
+          </div>
+          <div class="forum-text">${escapeHtml(m.text)}</div>
+          ${repliesHtml ? `<div class="reply-list">${repliesHtml}</div>` : ""}
+          <div class="msg-actions">
+            <button onclick="toggleReply(${m.id})">Ответить</button>
+          </div>
+          <div class="reply-box ${isOpen}" id="reply-${m.id}">
+            <textarea id="replyText-${m.id}" rows="2" placeholder="Твой ответ..."
+              oninput="replyDrafts[${m.id}]=this.value">${escapeHtml(draft)}</textarea><br>
+            <button onclick="sendReply(${m.id})" style="margin-top:6px;">Отправить ответ</button>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  function toggleReply(id) {
+    if (openReplies.has(id)) {
+      openReplies.delete(id);
+      const box = document.getElementById("reply-" + id);
+      if (box) box.classList.remove("open");
+    } else {
+      openReplies.add(id);
+      const box = document.getElementById("reply-" + id);
+      if (box) {
+        box.classList.add("open");
+        const ta = document.getElementById("replyText-" + id);
+        if (ta) ta.focus();
+      }
+    }
+  }
+
+  async function sendReply(id) {
+    const nick = getNick();
+    if (!nick) return alert("Сначала создай профиль");
+    if (isBanned(nick)) return alert("Ты в бане и не можешь отвечать");
+    const ta = document.getElementById("replyText-" + id);
+    const text = ta.value.trim();
+    if (!text) return alert("Введи ответ");
+
+    await supabase.from("replies").insert({
+      message_id: id,
+      nick,
+      text,
+      time: new Date().toLocaleString()
+    });
+
+    openReplies.delete(id);
+    delete replyDrafts[id];
+    await renderForum(true);
+  }
+
+  async function deleteMessage(id) {
+    const nick = getNick();
+    if (!(await canModerate(nick))) return alert("Удалять сообщения могут только OWNER и MARKETER");
+    await supabase.from("messages").delete().eq("id", id);
+    openReplies.delete(id);
+    delete replyDrafts[id];
+    await renderForum(true);
+  }
+
+  async function deleteReply(id) {
+    const nick = getNick();
+    if (!(await canModerate(nick))) return alert("Удалять ответы могут только OWNER и MARKETER");
+    await supabase.from("replies").delete().eq("id", id);
+    await renderForum(true);
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  }
+
+  // ---------- РОЛИ (выдача) ----------
+  async function assignRole() {
+    const myNick = getNick();
+    if (!(await canAssignRoles(myNick))) return alert("Только OWNER и MARKETER могут выдавать роли");
+
+    const raw = document.getElementById("roleNick").value;
+    let nick = raw.trim();
+    let role = document.getElementById("roleSelect").value;
+    if (!nick) return alert("Введи никнейм");
+
+    if (norm(nick) === norm(myNick)) nick = myNick;
+
+    await supabase.from("roles").upsert({ nick, role }, { onConflict: "nick" });
+    await refreshUI(true);
+    alert(`Роль для ${nick} установлена: ${role.toUpperCase()}`);
+  }
+
+  // ---------- БАНЫ ----------
+  function banUser() {
+    const myNick = getNick();
+    if (getRole(myNick) !== "owner") return alert("Банить может только владелец");
+    const nick = document.getElementById("banNick").value.trim();
+    const dur = document.getElementById("banDuration").value;
+    if (!nick) return alert("Введи никнейм");
+    const bans = getBans();
+    for (const k in bans) if (norm(k) === norm(nick)) delete bans[k];
+    bans[nick] = { until: dur === "forever" ? "forever" : Date.now() + parseInt(dur, 10) };
+    localStorage.setItem("handline_bans", JSON.stringify(bans));
+    refreshUI(true);
+    alert("Пользователь забанен: " + nick);
+  }
+
+  function unbanUser() {
+    const myNick = getNick();
+    if (getRole(myNick) !== "owner") return alert("Разбанить может только владелец");
+    const nick = document.getElementById("banNick").value.trim();
+    if (!nick) return alert("Введи никнейм");
+    const bans = getBans();
+    for (const k in bans) if (norm(k) === norm(nick)) delete bans[k];
+    localStorage.setItem("handline_bans", JSON.stringify(bans));
+    refreshUI(true);
+    alert("Пользователь разбанен: " + nick);
+  }
+
+  async function ownerSearchUser() {
+    const myNick = getNick();
+    const myRole = await getRole(myNick);
+    if (myRole !== "owner" && myRole !== "marketer") return alert("Доступ запрещён");
+    const nick = document.getElementById("ownerSearch").value.trim();
+    const box = document.getElementById("ownerSearchResult");
+    if (!nick) { box.innerHTML = ""; return; }
+    const role = await getRole(nick);
+    const ban = getBanInfo(nick);
+    const { data: prof } = await supabase.from("profiles").select("nick").eq("nick", nick);
+    let html = `<div class="forum-msg role-${role}"><div class="forum-nick">${escapeHtml(nick)}</div><div>Роль: ${role.toUpperCase()}</div><div>Профиль: ${prof && prof.length ? "создан" : "нет"}</div>`;
+    if (ban) html += `<div style="color:#e63737;">В БАНЕ ${ban.until === "forever" ? "НАВСЕГДА" : "до " + new Date(ban.until).toLocaleString()}</div>`;
+    html += `</div>`;
+    box.innerHTML = html;
+  }
+
+  async function createProfile() {
+    const nick = document.getElementById("profileNick").value.trim();
+    if (!nick) return alert("Введи никнейм");
+    await saveNickInternal(nick);
+    await refreshUI(true);
+    alert("Профиль создан: " + nick);
+  }
+
+  async function searchProfile() {
+    const nick = document.getElementById("profileSearch").value.trim();
+    const box = document.getElementById("profileResult");
+    if (!nick) { box.innerHTML = ""; return; }
+    const { data: prof } = await supabase.from("profiles").select("*").eq("nick", nick);
+    const role = await getRole(nick);
+    const ban = getBanInfo(nick);
+    if (!prof || !prof.length) { box.innerHTML = `<div style="color:#7d9090;">Профиль не найден.</div>`; return; }
+    const created = new Date(prof[0].created_at);
+    const diffMs = Date.now() - created.getTime();
+    const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    const months = Math.floor(days / 30);
+    let html = `<div class="forum-msg role-${role}"><div class="forum-nick">${escapeHtml(nick)}</div><div>Роль: ${role.toUpperCase()}</div><div>На сайте: ${days} дн. (${months} мес.)</div><div>Создан: ${created.toLocaleString()}</div>`;
+    if (ban) html += `<div style="color:#e63737;">В БАНЕ ${ban.until === "forever" ? "НАВСЕГДА" : "до " + new Date(ban.until).toLocaleString()}</div>`;
+    html += `</div>`;
+    box.innerHTML = html;
+  }
+
+  function showTab(name) {
+    document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll("#nav a").forEach(a => a.classList.remove("active"));
+    const sec = document.getElementById("tab-" + name);
+    if (sec) sec.classList.add("active");
+    const link = document.querySelector(`#nav a[data-tab="${name}"]`);
+    if (link) link.classList.add("active");
+  }
+
+  document.getElementById("nav").addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-tab]");
+    if (!a || a.classList.contains("hidden")) return;
+    e.preventDefault();
+    showTab(a.dataset.tab);
+    history.replaceState(null, "", "#" + a.dataset.tab);
+  });
+
+  function createSnow() {
+    const snow = document.getElementById("snow");
+    const chars = ["❄", "❅", "❆", "✻", "✼"];
+    for (let i = 0; i < 45; i++) {
+      const f = document.createElement("div");
+      f.className = "snowflake";
+      f.textContent = chars[Math.floor(Math.random() * chars.length)];
+      f.style.left = Math.random() * 100 + "vw";
+      f.style.fontSize = (8 + Math.random() * 12) + "px";
+      f.style.opacity = (0.3 + Math.random() * 0.5).toString();
+      f.style.animationDuration = (8 + Math.random() * 12) + "s";
+      f.style.animationDelay = (-Math.random() * 12) + "s";
+      snow.appendChild(f);
+    }
+  }
+
+  // ---------- ПОСЕТИТЕЛИ (локально за месяц) ----------
+  function updateVisitors() {
+    const now = new Date();
+    const monthKey = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+
+    let visitorId = localStorage.getItem("handline_visitor_id");
+    if (!visitorId) {
+      visitorId = "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem("handline_visitor_id", visitorId);
+    }
+
+    let data = JSON.parse(localStorage.getItem("handline_visits") || "null");
+    if (!data || data.month !== monthKey) data = { month: monthKey, visitors: [] };
+    if (!Array.isArray(data.visitors)) data.visitors = [];
+    if (!data.visitors.includes(visitorId)) data.visitors.push(visitorId);
+
+    localStorage.setItem("handline_visits", JSON.stringify(data));
+    document.getElementById("visitorCount").textContent =
+      "👁 " + data.visitors.length + " посетителей (" + monthKey + ")";
+  }
+
+  window.addEventListener("storage", () => refreshUI());
+  setInterval(() => refreshUI(), 3000);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    refreshUI(true);
+    createSnow();
+    updateVisitors();
+
+    const hash = location.hash.replace("#", "");
+    if (hash && document.getElementById("tab-" + hash)) showTab(hash);
+  });
+</script>
+
+</body>
+</html>
